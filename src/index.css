@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: theme('colors.earth');
+    color: theme('colors.white');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Custom Cursor styles */
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    /* mix-blend-mode: difference; Optional, but user stated exact color */
+  }
+  
+  .cursor-center {
+    width: 2px;
+    height: 20px;
+    background-color: theme('colors.amber');
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  
+  .cursor-center::after {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background-color: theme('colors.amber');
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .cursor-ring {
+    width: 24px;
+    height: 24px;
+    border: 1px solid theme('colors.amber');
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+  }
+
+  .cursor-hover .cursor-ring {
+    width: 40px;
+    height: 40px;
+  }
+  
+  @media (hover: none) and (pointer: coarse) {
+    body {
+      cursor: auto;
+    }
+    .custom-cursor {
+      display: none;
+    }
+  }
+
+  /* Image hover effect utility */
+  .img-hover-effect {
+    transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .img-container:hover .img-hover-effect {
+    transform: scale(1.05);
+  }
+  .img-container:hover .img-overlay-amber {
+    opacity: 1;
+  }
+  
+  /* Diagonal clip paths */
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 97%);
+  }
+  .clip-diagonal-top {
+    clip-path: polygon(0 0, 100% 3%, 100% 100%, 0 100%);
+  }
+  .clip-diagonal-both {
+    clip-path: polygon(0 0, 100% 3%, 100% 97%, 0 100%);
+  }
+}
+
+/* Noise Overlay inline SVG */
+.noise-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)"/%3E%3C/svg%3E');
+}
+
+/* Base custom styles to ensure no scroll bounce on standard elements */
+html {
+  scroll-behavior: smooth;
+}
